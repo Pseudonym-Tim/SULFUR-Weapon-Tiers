@@ -22,7 +22,7 @@ namespace SulfurWeaponTiers
     public sealed class WeaponTiersPlugin : BaseUnityPlugin
     {
         public const string ModName = "Weapon Tiers";
-        public const string ModVersion = "1.2.0";
+        public const string ModVersion = "1.2.1";
 
         internal static double[] Weights = WeaponTierSystem.DefaultWeights;
         private Harmony harmony;
@@ -157,10 +157,10 @@ namespace SulfurWeaponTiers
     })]
     internal static class ShopWeaponTierPatch
     {
-        static void Prefix(ItemDefinition item, ItemGrid containingGrid, ref InventoryData attachedData)
+        static void Prefix(ItemDefinition itemDef, ItemGrid containingGrid, ref InventoryData attachedData)
         {
             // Cached stock and sold weapons already have data, so leave their rolls alone...
-            if(attachedData != null || containingGrid == null || containingGrid.gridType != GridType.Store || !(item is WeaponSO weapon) || !WeaponTierSystem.Supports(weapon))
+            if(attachedData != null || containingGrid == null || containingGrid.gridType != GridType.Store || !(itemDef is WeaponSO weapon) || !WeaponTierSystem.Supports(weapon))
             {
                 return;
             }
